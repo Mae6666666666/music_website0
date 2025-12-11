@@ -110,6 +110,23 @@ async def about_me(request: Request):
     html_content = html_content.replace("{{user}}", user)
     return HTMLResponse(content=html_content)
 
+@app.get("/gorillaz", response_class=HTMLResponse)
+async def gorillaz(request: Request):
+    user = request.session.get("user")
+    if not user:
+        return RedirectResponse(url="/", status_code=303)
+    html_path = BASE_DIR / "gorillaz.html"
+    html_content = html_path.read_text(encoding="utf-8")
+    html_content = html_content.replace("{{user}}", user)
+    return HTMLResponse(content=html_content)
+
+@app.get("/cats", response_class=HTMLResponse)
+async def cats():
+    cats_path = BASE_DIR / "cats.html"
+    html_content = cats_path.read_text(encoding="utf-8")
+    return HTMLResponse(content=html_content)
+
+
 
 
 
